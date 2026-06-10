@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Sibongumuzi Tsabedze | Tech Entrepreneur & Digital Innovator</title>
+  <!-- Google Fonts: Exo 2 + Orbitron for technical/futuristic feel -->
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #03050b;
+      font-family: 'Exo 2', sans-serif;
+      color: #eef5ff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00d2ff;
+      border-radius: 10px;
+      box-shadow: inset 0 0 4px #00a6c4;
+    }
+
+    #network-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 30%, #050a14, #010101);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 210, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.08) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      pointer-events: none;
+      animation: driftGrid 20s linear infinite;
+    }
+
+    @keyframes driftGrid {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 4rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.3);
+      backdrop-filter: blur(8px);
+      margin-bottom: 3rem;
+    }
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #ffffff, #00d2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      font-size: 0.85rem;
+      color: #00d2ff;
+      background: none;
+      font-family: 'Exo 2', monospace;
+    }
+    .nav-links a {
+      color: #ccf4ff;
+      margin-left: 2rem;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-links a:before {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #00d2ff;
+      transition: 0.3s;
+    }
+    .nav-links a:hover:before {
+      width: 100%;
+    }
+    .nav-links a:hover {
+      color: #00ffff;
+      text-shadow: 0 0 5px #00d2ff;
+    }
+
+    /* Profile avatar section - chest upwards (circular, modern) */
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .avatar-frame {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00d2ff, #004e6e);
+      padding: 3px;
+      box-shadow: 0 0 20px rgba(0,210,255,0.4);
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0a1428;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* chest-up representation: stylized avatar with tech vibe + initials over dynamic gradient */
+    .tech-avatar {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, #1a3a5c, #030b17);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron';
+      font-size: 3.2rem;
+      font-weight: bold;
+      color: #00ecff;
+      text-shadow: 0 0 8px #00aaff;
+      position: relative;
+    }
+    .tech-avatar i {
+      font-size: 3.8rem;
+      color: #00d2ff;
+      filter: drop-shadow(0 0 6px #00aaff);
+    }
+    .avatar-caption {
+      font-family: 'Orbitron';
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #8ac9ff;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 65vh;
+      margin-bottom: 4rem;
+    }
+    .hero .badge {
+      font-family: 'Orbitron';
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: #00d2ff;
+      background: rgba(0, 210, 255, 0.1);
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      backdrop-filter: blur(4px);
+      width: fit-content;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(0,210,255,0.3);
+    }
+    .hero h1 {
+      font-size: 4.2rem;
+      font-weight: 800;
+      font-family: 'Orbitron', monospace;
+      background: linear-gradient(135deg, #fff, #00a6ff, #4d9eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .dynamic-type {
+      font-size: 1.5rem;
+      font-weight: 400;
+      border-left: 3px solid #00d2ff;
+      padding-left: 1.2rem;
+      margin: 1.2rem 0;
+    }
+    .type-highlight {
+      color: #00f2ff;
+      text-shadow: 0 0 8px #00c3ff;
+      font-weight: 600;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin: 1.5rem 0 1rem;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: rgba(12, 20, 35, 0.5);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0,210,255,0.2);
+      border-radius: 20px;
+      padding: 0.7rem 1.4rem;
+      transition: 0.3s;
+    }
+    .stat-card .number {
+      font-size: 1.7rem;
+      font-weight: 800;
+      font-family: 'Orbitron';
+      color: #00ecff;
+    }
+    /* contact info cards (whatsapp, email, social) */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    .contact-pill {
+      background: rgba(0, 40, 60, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(0,210,255,0.3);
+      transition: 0.2s;
+      font-family: 'Exo 2';
+    }
+    .contact-pill i {
+      color: #00d2ff;
+      font-size: 1rem;
+    }
+    .contact-pill:hover {
+      background: rgba(0,210,255,0.2);
+      transform: scale(1.02);
+      border-color: #00d2ff;
+    }
+    .section-title {
+      font-family: 'Orbitron';
+      font-size: 2rem;
+      margin: 3rem 0 2rem;
+      letter-spacing: -0.5px;
+      display: inline-block;
+      border-bottom: 3px solid #00d2ff;
+      padding-bottom: 6px;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .project-card {
+      background: rgba(8, 16, 28, 0.65);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+      padding: 1.8rem;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,210,255,0.1), transparent);
+      transition: 0.6s;
+    }
+    .project-card:hover::after {
+      left: 100%;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: #00d2ff;
+      box-shadow: 0 20px 35px -12px rgba(0,210,255,0.2);
+    }
+    .card-icon {
+      font-size: 2.5rem;
+      color: #00d2ff;
+      margin-bottom: 1rem;
+    }
+    .project-card h3 {
+      font-family: 'Orbitron';
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.3rem;
+    }
+    .tech-tag {
+      background: rgba(0,210,255,0.15);
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #aaf0ff;
+    }
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .skill-bubble {
+      background: radial-gradient(circle at 30% 20%, rgba(0,180,240,0.2), rgba(0,50,80,0.5));
+      backdrop-filter: blur(5px);
+      border-radius: 60px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 600;
+      border: 1px solid rgba(0,210,255,0.4);
+      transition: 0.2s;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .skill-bubble:hover {
+      transform: scale(1.08);
+      background: rgba(0,210,255,0.25);
+      box-shadow: 0 0 12px #00d2ff;
+    }
+    .timeline {
+      margin-top: 2rem;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid #00d2ff;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 600px;
+      margin: 2rem 0 4rem;
+    }
+    .contact-form input, .contact-form textarea {
+      background: rgba(10, 20, 35, 0.7);
+      border: 1px solid #2c445e;
+      padding: 1rem;
+      border-radius: 40px;
+      color: white;
+      font-family: 'Exo 2';
+      outline: none;
+      transition: 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: #00d2ff;
+      box-shadow: 0 0 12px rgba(0,210,255,0.3);
+    }
+    .contact-form button {
+      background: linear-gradient(95deg, #004e6e, #00a6c4);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: white;
+      font-family: 'Orbitron';
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .contact-form button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px #00a6ff;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(0,210,255,0.2);
+      margin-top: 2rem;
+      font-size: 0.8rem;
+    }
+    .quote-block {
+      font-size: 1.1rem;
+      font-style: italic;
+      border-left: 4px solid #00d2ff;
+      padding-left: 1.5rem;
+      margin: 1.5rem 0;
+      background: rgba(0,210,255,0.05);
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+    @media (max-width: 950px) {
+      .container { padding: 1rem 1.5rem; }
+      .hero h1 { font-size: 2.3rem; }
+      .dynamic-type { font-size: 1rem; }
+      .nav-links a { margin-left: 1rem; }
+      .profile-row { justify-content: center; text-align: center; }
+    }
+    .floating-orb {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(0,100,255,0.1), transparent);
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: -1;
+      animation: floatAround 24s infinite alternate ease-in-out;
+    }
+    @keyframes floatAround {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+      100% { transform: translate(70px, -50px) scale(1.2); opacity: 0.7; }
+    }
+    .social-links-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .social-icon {
+      background: rgba(0,210,255,0.12);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      border: 1px solid rgba(0,210,255,0.3);
+      color: #b5f0ff;
+    }
+    .social-icon:hover {
+      background: #00d2ff;
+      color: #03050b;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="network-canvas"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="floating-orb" style="top: 10%; left: -5%;"></div>
+  <div class="floating-orb" style="bottom: 10%; right: -5%; animation-duration: 30s;"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">S.TSABEDZE<span>//TECH INNOVATOR</span></div>
+      <div class="nav-links">
+        <a href="#">VISION</a>
+        <a href="#">VENTURES</a>
+        <a href="#">IMPACT</a>
+        <a href="#">CONNECT</a>
+      </div>
+    </header>
+
+    <!-- Profile section: chest-up representation (avatar with tech icon, no full pic but symbolic) -->
+    <div class="profile-row">
+      <div>
+        <div class="avatar-frame">
+          <div class="avatar-inner">
+            <div class="tech-avatar">
+              <i class="fas fa-user-astronaut"></i>
+            </div>
+          </div>
+        </div>
+        <div class="avatar-caption">/// VISIONARY // CHEST-UP //</div>
+      </div>
+      <div>
+        <div class="contact-bar">
+          <div class="contact-pill"><i class="fab fa-whatsapp"></i> +268 7838 1312</div>
+          <div class="contact-pill"><i class="fas fa-envelope"></i> sibongumuzitsabedze@gmail.com</div>
+        </div>
+        <div class="social-links-row">
+          <a href="https://facebook.com/SibongumuziTsabedze" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://tiktok.com/@SibongumuziTsabedze" target="_blank" class="social-icon"><i class="fab fa-tiktok"></i></a>
+          <div class="social-icon" style="cursor:default;"><i class="fab fa-whatsapp"></i></div>
+        </div>
+        <div style="font-size:0.7rem; margin-top:8px; opacity:0.7;"><i class="fas fa-phone-alt"></i> +268 7921 8481 (alt)</div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="badge"><i class="fas fa-microchip"></i> AFRICAN TECH TRAILBLAZER</div>
+      <h1>Sibongumuzi Tsabedze<br>Technology Entrepreneur</h1>
+      <div class="dynamic-type">
+        <span id="dynamic-text">pioneering </span><span id="changing-word" class="type-highlight">Digital Transformation</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><span class="number">Isizwe Tech</span><br>Founder & CEO</div>
+        <div class="stat-card"><span class="number">∞</span><br>Innovation Horizon</div>
+        <div class="stat-card"><span class="number">Africa</span><br>Digital Growth</div>
+      </div>
+      <div class="quote-block">
+        <i class="fas fa-quote-left" style="color:#00d2ff; margin-right:10px;"></i> 
+        "The future belongs to those who build it. Through innovation, technology, and determination, we can create solutions that transform lives and redefine possibilities."
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title"><i class="fas fa-rocket"></i> Transformative Ventures</h2>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title"><i class="fas fa-cogs"></i> Core Competencies</h2>
+      <div class="skills-container" id="skillsContainer"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title"><i class="fas fa-chart-line"></i> Leadership Trajectory</h2>
+      <div class="timeline" id="timelineContainer"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title"><i class="fas fa-paper-plane"></i> Forge The Future</h2>
+      <div class="contact-form">
+        <input type="text" placeholder="YOUR NAME / ORGANIZATION" id="nameInput">
+        <input type="email" placeholder="DIGITAL MAIL">
+        <textarea rows="3" placeholder="Share your vision, collaboration or inquiry..."></textarea>
+        <button id="sendMsgBtn"><i class="fas fa-bolt"></i> SEND TRANSMISSION</button>
+      </div>
+    </section>
+
+    <footer>
+      <i class="fas fa-satellite"></i> 2025 — SIBONGUMUZI TSABEDZE | BUILDING THE FUTURE THROUGH TECHNOLOGY, INNOVATION & PURPOSE
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // dynamic particle network
+      const canvas = document.getElementById('network-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      const PARTICLE_COUNT = 85;
+      const MAX_DIST = 180;
+
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            radius: Math.random() * 1.8 + 1.2
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles();
+      }
+
+      function drawNetwork() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#03050b';
+        ctx.fillRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < MAX_DIST) {
+              let opacity = (1 - distance / MAX_DIST) * 0.5;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(0, 210, 255, ${opacity * 0.6})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        for (let p of particles) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 220, 255, ${0.7 + Math.sin(Date.now() * 0.002 + p.x) * 0.2})`;
+          ctx.fill();
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = '#00aaff';
+        }
+        ctx.shadowBlur = 0;
+        for (let p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+        }
+        requestAnimationFrame(drawNetwork);
+      }
+
+      window.addEventListener('resize', () => { resizeCanvas(); });
+      resizeCanvas();
+      drawNetwork();
+
+      // dynamic rotating text
+      const changingWordSpan = document.getElementById('changing-word');
+      const words = ['Digital Transformation', 'Software Dev', 'Business Innovation', 'AI for Africa', 'Tech Ecosystems', 'Future-Ready', 'Community Impact'];
+      let wordIndex = 0;
+      setInterval(() => {
+        wordIndex = (wordIndex + 1) % words.length;
+        if (changingWordSpan) {
+          changingWordSpan.style.opacity = '0';
+          setTimeout(() => {
+            changingWordSpan.innerText = words[wordIndex];
+            changingWordSpan.style.opacity = '1';
+          }, 150);
+          changingWordSpan.style.transition = 'opacity 0.2s';
+        }
+      }, 2000);
+
+      // projects data
+      const projectsData = [
+        { name: "Isizwe Tech Digital", icon: "fa-laptop-code", desc: "Tailored software & web solutions accelerating business growth in the digital economy.", tags: ["Digital Transformation", "Custom Dev", "SaaS"] },
+        { name: "African Business Automation", icon: "fa-chart-line", desc: "Streamlining operations with smart automation, boosting efficiency and productivity.", tags: ["Automation", "Workflow", "ERP"] },
+        { name: "Tech Entrepreneurship Initiative", icon: "fa-lightbulb", desc: "Empowering next-gen innovators with mentorship and resources for sustainable ventures.", tags: ["Leadership", "Ecosystem", "Mentorship"] },
+        { name: "Digital Solutions Hub", icon: "fa-globe", desc: "Modern responsive platforms & consulting to help businesses compete globally.", tags: ["Web Dev", "Consulting", "Cloud"] }
+      ];
+      const projectsGrid = document.getElementById('projectsGrid');
+      if (projectsGrid) {
+        projectsData.forEach(proj => {
+          const card = document.createElement('div');
+          card.className = 'project-card';
+          card.innerHTML = `
+            <div class="card-icon"><i class="fas ${proj.icon}"></i></div>
+            <h3>${proj.name}</h3>
+            <p style="opacity:0.8; font-size:0.9rem;">${proj.desc}</p>
+            <div class="tech-tags">${proj.tags.map(t => `<span class="tech-tag">#${t}</span>`).join('')}</div>
+          `;
+          projectsGrid.appendChild(card);
+        });
+      }
+
+      // skills + core values
+      const skills = ["Innovation", "Excellence", "Integrity", "Impact", "Growth", "Leadership", "Software Architecture", "Digital Strategy", "Business Automation", "Tech Consulting"];
+      const skillsContainer = document.getElementById('skillsContainer');
+      if (skillsContainer) {
+        skills.forEach(skill => {
+          const bubble = document.createElement('div');
+          bubble.className = 'skill-bubble';
+          bubble.innerHTML = `<i class="fas fa-microchip" style="font-size:0.7rem; margin-right:6px;"></i> ${skill}`;
+          skillsContainer.appendChild(bubble);
+        });
+      }
+
+      // timeline (professional)
+      const timelineEvents = [
+        { year: "Foundation", title: "Isizwe Tech Digital Services", desc: "Launched technology company focused on modern digital solutions for African businesses." },
+        { year: "Mission", title: "Digital Transformation Advocate", desc: "Helping organizations adopt technology to improve efficiency and competitiveness." },
+        { year: "Innovation", title: "Custom Software & Web Solutions", desc: "Delivering scalable platforms, business automation, and consulting services." },
+        { year: "Vision 2030", title: "Pan-African Tech Leadership", desc: "Building a recognized brand for innovation, quality, and transformative impact across Africa." }
+      ];
+      const timelineContainer = document.getElementById('timelineContainer');
+      if (timelineContainer) {
+        timelineEvents.forEach(ev => {
+          const item = document.createElement('div');
+          item.className = 'timeline-item';
+          item.innerHTML = `
+            <div style="font-family:'Orbitron'; font-weight:bold; color:#00d2ff; min-width:100px;">${ev.year}</div>
+            <div><strong style="font-size:1.1rem;">${ev.title}</strong><br><span style="opacity:0.7;">${ev.desc}</span></div>
+          `;
+          timelineContainer.appendChild(item);
+        });
+      }
+
+      // contact form signal
+      const sendBtn = document.getElementById('sendMsgBtn');
+      if (sendBtn) {
+        sendBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('nameInput');
+          const nameValue = nameInput ? nameInput.value.trim() : "Partner";
+          const btn = e.currentTarget;
+          btn.style.transform = 'scale(0.97)';
+          setTimeout(() => btn.style.transform = '', 120);
+          const alertDiv = document.createElement('div');
+          alertDiv.innerText = `🚀 ${nameValue || 'Innovator'}, your vision is received. Let's build the digital future together.`;
+          alertDiv.style.position = 'fixed';
+          alertDiv.style.bottom = '20px';
+          alertDiv.style.left = '20px';
+          alertDiv.style.backgroundColor = '#00aaff33';
+          alertDiv.style.backdropFilter = 'blur(12px)';
+          alertDiv.style.border = '1px solid #00d2ff';
+          alertDiv.style.borderRadius = '30px';
+          alertDiv.style.padding = '12px 24px';
+          alertDiv.style.fontFamily = "'Exo 2'";
+          alertDiv.style.zIndex = '999';
+          alertDiv.style.fontWeight = 'bold';
+          alertDiv.style.color = '#c8ffff';
+          document.body.appendChild(alertDiv);
+          setTimeout(() => alertDiv.remove(), 4200);
+        });
+      }
+
+      // dynamic grid animation
+      setInterval(() => {
+        const gridDiv = document.querySelector('.grid-overlay');
+        if (gridDiv) {
+          gridDiv.style.backgroundSize = `${50 + Math.sin(Date.now() * 0.0005) * 2}px ${50 + Math.cos(Date.now() * 0.0003) * 2}px`;
+        }
+      }, 100);
+      
+      document.addEventListener('mousemove', (e) => {
+        const moveX = (e.clientX / window.innerWidth) * 20;
+        const moveY = (e.clientY / window.innerHeight) * 20;
+        document.querySelector('.floating-orb')?.style.setProperty('transform', `translate(${moveX * 0.02}px, ${moveY * 0.02}px)`);
+      });
+      
+      console.log("%c⚡ SIBONGUMUZI TSABEDZE — ENGINEERING AFRICA'S DIGITAL FUTURE ⚡", "color: #00d2ff; font-size: 14px; font-family: monospace;");
+    })();
+  </script>
+</body>
+</html>
